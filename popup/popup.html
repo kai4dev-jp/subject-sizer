@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>主語デカさ調節器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="ss-popup">
+    <!-- Header -->
+    <div class="ss-header">
+      <div class="ss-logo">🎚️</div>
+      <div class="ss-title-group">
+        <h1 class="ss-title">主語デカさ調節器</h1>
+        <span class="ss-subtitle">SubjectSizer</span>
+      </div>
+      <label class="ss-toggle" title="ON / OFF">
+        <input type="checkbox" id="ss-enabled">
+        <span class="ss-toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Status -->
+    <div class="ss-status" id="ss-status">
+      <span class="ss-status-dot"></span>
+      <span class="ss-status-text">OFF</span>
+    </div>
+
+    <!-- API Key -->
+    <div class="ss-section">
+      <label class="ss-label" for="ss-api-key">
+        🔑 OpenAI API キー
+        <span class="ss-api-status" id="ss-api-status"></span>
+      </label>
+      <div class="ss-input-row">
+        <input
+          type="password"
+          id="ss-api-key"
+          class="ss-input"
+          placeholder="sk-..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button id="ss-api-toggle" class="ss-icon-btn" title="表示/非表示">👁️</button>
+      </div>
+    </div>
+
+    <!-- Target Selector -->
+    <div class="ss-section">
+      <span class="ss-label">🎯 ターゲット</span>
+      <div class="ss-radio-group">
+        <label class="ss-radio">
+          <input type="radio" name="ss-target" value="subject" checked>
+          <span class="ss-radio-label">主語</span>
+        </label>
+        <label class="ss-radio">
+          <input type="radio" name="ss-target" value="predicate">
+          <span class="ss-radio-label">述語</span>
+        </label>
+        <label class="ss-radio">
+          <input type="radio" name="ss-target" value="both">
+          <span class="ss-radio-label">両方</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Mode Selector -->
+    <div class="ss-section">
+      <span class="ss-label">⚙️ モード</span>
+      <div class="ss-radio-group ss-mode-group">
+        <label class="ss-radio">
+          <input type="radio" name="ss-mode" value="appropriate" checked>
+          <span class="ss-radio-label">ちょうど良く</span>
+        </label>
+        <label class="ss-radio">
+          <input type="radio" name="ss-mode" value="enlarge">
+          <span class="ss-radio-label">🔼 デカく</span>
+        </label>
+        <label class="ss-radio">
+          <input type="radio" name="ss-mode" value="shrink">
+          <span class="ss-radio-label">🔽 小さく</span>
+        </label>
+        <label class="ss-radio">
+          <input type="radio" name="ss-mode" value="slider">
+          <span class="ss-radio-label">🎚️ スライダー</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Demo Mode -->
+    <div class="ss-section ss-row">
+      <label class="ss-label" for="ss-demo">🎭 デモモード</label>
+      <label class="ss-toggle ss-toggle-sm">
+        <input type="checkbox" id="ss-demo">
+        <span class="ss-toggle-slider"></span>
+      </label>
+    </div>
+    <p class="ss-hint">ユーザー名をランダムな日本語名に変換（スクショ用）</p>
+
+    <!-- Footer -->
+    <div class="ss-footer">
+      <span>v0.1.0</span>
+      <a href="https://github.com" target="_blank" class="ss-link">GitHub ↗</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

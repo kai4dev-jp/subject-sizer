@@ -1,0 +1,300 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   主語デカさ調節器 — Content Script Styles
+   All classes prefixed with "ss-" to avoid Twitter CSS conflicts.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Slider Panel ──────────────────────────────────────────────────────── */
+
+.ss-slider-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999;
+  background: #16181c;
+  border: 1px solid #2f3336;
+  border-radius: 16px;
+  padding: 16px 20px;
+  min-width: 280px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #e7e9ea;
+  cursor: default;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.ss-slider-panel.ss-dragging {
+  opacity: 0.85;
+  cursor: grabbing;
+}
+
+.ss-slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  cursor: grab;
+}
+
+.ss-slider-header:active {
+  cursor: grabbing;
+}
+
+.ss-slider-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e7e9ea;
+}
+
+.ss-slider-close {
+  background: none;
+  border: none;
+  color: #71767b;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 50%;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1;
+}
+
+.ss-slider-close:hover {
+  background: rgba(239, 243, 244, 0.1);
+  color: #e7e9ea;
+}
+
+.ss-slider-level {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.ss-slider-level-number {
+  font-size: 28px;
+  font-weight: 800;
+  display: block;
+  transition: color 0.2s;
+}
+
+.ss-slider-level-label {
+  font-size: 13px;
+  color: #71767b;
+  display: block;
+  margin-top: 2px;
+}
+
+/* Level colors */
+.ss-level-1 { color: #7ecfdf; }
+.ss-level-2 { color: #7ec8e3; }
+.ss-level-3 { color: #00ba7c; }
+.ss-level-4 { color: #ffd166; }
+.ss-level-5 { color: #f4722b; }
+.ss-level-6 { color: #e0245e; }
+.ss-level-7 { color: #9b59b6; }
+
+.ss-slider-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    #7ecfdf 0%,
+    #00ba7c 30%,
+    #ffd166 50%,
+    #f4722b 70%,
+    #9b59b6 100%
+  );
+  outline: none;
+  margin: 8px 0;
+}
+
+.ss-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e7e9ea;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  border: 2px solid #16181c;
+  transition: transform 0.1s;
+}
+
+.ss-slider-input::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.ss-slider-input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e7e9ea;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  border: 2px solid #16181c;
+}
+
+.ss-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #71767b;
+  margin-top: 2px;
+}
+
+/* ─── Composer Indicator ────────────────────────────────────────────────── */
+
+.ss-composer-indicator {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  z-index: 99998;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #16181c;
+  border: 1px solid #2f3336;
+  border-radius: 24px;
+  padding: 6px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+}
+
+.ss-composer-gauge {
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+
+.ss-composer-gauge-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: inherit;
+  transition: color 0.3s, transform 0.3s;
+}
+
+/* Expanding animation for size level */
+.ss-composer-gauge-circle.ss-pulse {
+  animation: ss-pulse 0.4s ease-out;
+}
+
+@keyframes ss-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+.ss-composer-label {
+  font-size: 12px;
+  color: #71767b;
+  font-weight: 500;
+}
+
+.ss-composer-subject {
+  font-size: 11px;
+  color: #536471;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ss-composer-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.ss-composer-btn {
+  background: none;
+  border: 1px solid #2f3336;
+  color: #e7e9ea;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.ss-composer-btn:hover {
+  background: rgba(239, 243, 244, 0.1);
+  border-color: #536471;
+}
+
+/* ─── Size Bar (alternative to circle gauge) ────────────────────────────── */
+
+.ss-size-bar {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 20px;
+}
+
+.ss-size-bar-segment {
+  width: 4px;
+  border-radius: 1px;
+  background: #2f3336;
+  transition: background 0.2s, height 0.2s;
+}
+
+.ss-size-bar-segment.ss-active {
+  background: currentColor;
+}
+
+/* ─── Transformed Tweet Indicator ───────────────────────────────────────── */
+
+[data-ss-transformed="true"] {
+  position: relative;
+}
+
+[data-ss-transformed="true"]::after {
+  content: "主";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #1d9bf0;
+  color: white;
+  font-size: 8px;
+  font-weight: 800;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* ─── Toast Notification ────────────────────────────────────────────────── */
+
+.ss-toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100000;
+  background: #1d9bf0;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.ss-toast.ss-visible {
+  opacity: 1;
+}

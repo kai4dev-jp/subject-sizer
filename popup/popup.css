@@ -1,0 +1,316 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   主語デカさ調節器 — Popup Styles
+   Dark theme matching X/Twitter aesthetic
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  background: #000000;
+  color: #e7e9ea;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ─── Popup Container ──────────────────────────────────────────────────── */
+
+.ss-popup {
+  padding: 16px;
+}
+
+/* ─── Header ───────────────────────────────────────────────────────────── */
+
+.ss-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2f3336;
+  margin-bottom: 12px;
+}
+
+.ss-logo {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.ss-title-group {
+  flex: 1;
+}
+
+.ss-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #e7e9ea;
+  line-height: 1.2;
+}
+
+.ss-subtitle {
+  font-size: 11px;
+  color: #71767b;
+  font-weight: 400;
+}
+
+/* ─── Toggle Switch ────────────────────────────────────────────────────── */
+
+.ss-toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.ss-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.ss-toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #333639;
+  border-radius: 24px;
+  transition: background 0.2s;
+}
+
+.ss-toggle-slider::before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: #e7e9ea;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.ss-toggle input:checked + .ss-toggle-slider {
+  background: #1d9bf0;
+}
+
+.ss-toggle input:checked + .ss-toggle-slider::before {
+  transform: translateX(20px);
+}
+
+.ss-toggle-sm {
+  width: 36px;
+  height: 20px;
+}
+
+.ss-toggle-sm .ss-toggle-slider::before {
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+}
+
+.ss-toggle-sm input:checked + .ss-toggle-slider::before {
+  transform: translateX(16px);
+}
+
+/* ─── Status ───────────────────────────────────────────────────────────── */
+
+.ss-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #16181c;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.ss-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #71767b;
+  transition: background 0.2s;
+}
+
+.ss-status.ss-active .ss-status-dot {
+  background: #00ba7c;
+  box-shadow: 0 0 6px rgba(0, 186, 124, 0.5);
+}
+
+.ss-status-text {
+  color: #71767b;
+  font-weight: 500;
+}
+
+.ss-status.ss-active .ss-status-text {
+  color: #00ba7c;
+}
+
+/* ─── Sections ─────────────────────────────────────────────────────────── */
+
+.ss-section {
+  margin-bottom: 14px;
+}
+
+.ss-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ss-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e7e9ea;
+  margin-bottom: 6px;
+}
+
+.ss-row .ss-label {
+  margin-bottom: 0;
+}
+
+.ss-hint {
+  font-size: 11px;
+  color: #71767b;
+  margin-top: -8px;
+  margin-bottom: 14px;
+  padding-left: 2px;
+}
+
+/* ─── API Key Input ────────────────────────────────────────────────────── */
+
+.ss-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.ss-input {
+  flex: 1;
+  background: #16181c;
+  border: 1px solid #2f3336;
+  border-radius: 8px;
+  color: #e7e9ea;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: "SF Mono", "Fira Code", monospace;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.ss-input::placeholder {
+  color: #536471;
+}
+
+.ss-input:focus {
+  border-color: #1d9bf0;
+}
+
+.ss-icon-btn {
+  background: #16181c;
+  border: 1px solid #2f3336;
+  border-radius: 8px;
+  color: #71767b;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.ss-icon-btn:hover {
+  background: #1e2024;
+  border-color: #536471;
+}
+
+.ss-api-status {
+  font-size: 11px;
+  margin-left: 6px;
+  font-weight: 400;
+}
+
+.ss-api-status.ss-set {
+  color: #00ba7c;
+}
+
+.ss-api-status.ss-unset {
+  color: #f4212e;
+}
+
+/* ─── Radio Groups ─────────────────────────────────────────────────────── */
+
+.ss-radio-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ss-radio {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.ss-radio input {
+  display: none;
+}
+
+.ss-radio-label {
+  background: #16181c;
+  border: 1px solid #2f3336;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  color: #e7e9ea;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.ss-radio input:checked + .ss-radio-label {
+  background: #1d9bf0;
+  border-color: #1d9bf0;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ss-radio-label:hover {
+  background: #1e2024;
+  border-color: #536471;
+}
+
+.ss-radio input:checked + .ss-radio-label:hover {
+  background: #1a8cd8;
+  border-color: #1a8cd8;
+}
+
+/* ─── Footer ───────────────────────────────────────────────────────────── */
+
+.ss-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #2f3336;
+  font-size: 11px;
+  color: #71767b;
+}
+
+.ss-link {
+  color: #1d9bf0;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.ss-link:hover {
+  text-decoration: underline;
+}
